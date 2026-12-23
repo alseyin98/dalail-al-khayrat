@@ -1,0 +1,13 @@
+{
+  "appId": "com.ali.dalailalkhayrat",
+  "appName": "دلائل الخيرات",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "SystemBars": {
+      "style": "DARK"
+    }
+  }
+}

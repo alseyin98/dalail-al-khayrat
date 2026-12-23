@@ -1,0 +1,16 @@
+{
+  "name": "dalail-al-khayrat",
+  "version": "2.12.0",
+  "private": true,
+  "description": "Dala'il al-Khayrat reader, packaged for Android with Capacitor",
+  "scripts": {
+    "sync": "cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "9.2.0",
+    "@capacitor/core": "9.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "9.2.0"
+  }
+}
