@@ -1,6 +1,7 @@
 {
   "name": "dalail-al-khayrat",
-  "version": "2.32.0",
+  "version": "2.33.0",
+  "minNative": "2.33.0",
   "private": true,
   "description": "Dala'il al-Khayrat reader, packaged for Android with Capacitor",
   "scripts": {
@@ -9,7 +10,8 @@
   "dependencies": {
     "@capacitor/android": "9.2.0",
     "@capacitor/app": "9.0.3",
-    "@capacitor/core": "9.2.0"
+    "@capacitor/core": "9.2.0",
+    "@capgo/capacitor-updater": "9.1.9"
   },
   "devDependencies": {
     "@capacitor/cli": "9.2.0"

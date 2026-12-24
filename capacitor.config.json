@@ -8,6 +8,15 @@
   "plugins": {
     "SystemBars": {
       "style": "DARK"
+    },
+    "CapacitorUpdater": {
+      "autoUpdate": false,
+      "autoDeletePrevious": false,
+      "resetWhenUpdate": true,
+      "appReadyTimeout": 15000,
+      "statsUrl": "",
+      "channelUrl": "",
+      "updateUrl": ""
     }
   }
 }

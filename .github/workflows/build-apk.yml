@@ -94,6 +94,13 @@ jobs:
           # Same name in every release, so the download link never changes
           cp "dalail-al-khayrat-v${VERSION}.apk" dalail-al-khayrat.apk
 
+      # The pages alone, for the quick update inside the app (no reinstall)
+      - name: Pack the pages
+        run: |
+          (cd www && zip -qr -X ../web.zip .)
+          sha256sum web.zip
+          echo "MIN_NATIVE=$(node -p "require('./package.json').minNative")" >> $GITHUB_ENV
+
       - name: Keep the APK as a build file
         uses: actions/upload-artifact@v4
         with:
@@ -106,7 +113,20 @@ jobs:
         run: |
           TAG="v${VERSION}"
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" "dalail-al-khayrat-v${VERSION}.apk" dalail-al-khayrat.apk --clobber
+            gh release upload "$TAG" "dalail-al-khayrat-v${VERSION}.apk" dalail-al-khayrat.apk web.zip --clobber
           else
-            gh release create "$TAG" "dalail-al-khayrat-v${VERSION}.apk" dalail-al-khayrat.apk --title "Dalail al-Khayrat $TAG" --notes "Android build of Dalail al-Khayrat $TAG. Install the .apk on your phone (allow installing from unknown sources)."
+            gh release create "$TAG" "dalail-al-khayrat-v${VERSION}.apk" dalail-al-khayrat.apk web.zip --title "Dalail al-Khayrat $TAG" --notes "Android build of Dalail al-Khayrat $TAG. Install the .apk on your phone (allow installing from unknown sources).
+
+          minNative: ${MIN_NATIVE}"
           fi
+
+      # The app asks the GitHub API first. That has an hourly limit per internet address,
+      # so the same facts are also kept in a one-file branch named "live".
+      - name: Write the second source for the update check
+        run: |
+          mkdir "$RUNNER_TEMP/live" && cd "$RUNNER_TEMP/live"
+          SUM=$(sha256sum "$GITHUB_WORKSPACE/web.zip" | cut -d' ' -f1)
+          echo "{\"v\":\"$VERSION\",\"min\":\"$MIN_NATIVE\",\"sum\":\"$SUM\"}" > latest.json
+          git init -q -b live && git add latest.json
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Latest version: $VERSION"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" live

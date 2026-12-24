@@ -1,0 +1,72 @@
+name: Test quick update
+on:
+  push:
+    branches: [live-update-test]
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24 }
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: 21 }
+      - name: Build two APKs and three page bundles
+        run: |
+          yes | "$(ls -d "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager | sort -V | tail -1)" --licenses >/dev/null || true
+          npm ci
+          # test builds read test pre-releases, never the real ones
+          sed -i "s#releases/latest').then#releases/tags/test-'+(localStorage.tt||'2.33.8')).then#; s#releases/download/v'#releases/download/test-'#" www/*.html
+          sed -i "s#https://api.github.com/repos#'+(localStorage.noapi?'https://api.github.com/none':'https://api.github.com/repos')+'#; s#/live/latest.json'#/live-json-test/'+(localStorage.tt||'2.33.8')+'.json'#" www/*.html
+          grep -c "live-json-test" www/index.html
+          sed -i "s#return j.tag_name})#return j.tag_name.replace('test-','v')})#; s#v:j.tag_name.slice(1)#v:j.tag_name.slice(5)#" www/*.html
+          grep -c "tags/test-" www/index.html; grep -c "replace('test-','v')" www/index.html; grep -c "slice(5)" www/index.html
+          V() { sed -i "s/var V='[0-9.]*'/var V='$1'/" www/*.html; }
+          Z() { (cd www && zip -qr -X ../$1/web.zip .); }
+          mkdir -p b8 b9 b10; cp -r www www.orig
+          npx cap add android; cp -r native/res/. android/app/src/main/res/
+          sed -i 's/versionCode 1$/versionCode 100/; s/versionName "1.0"/versionName "2.33.0"/' android/app/build.gradle
+          (cd android && ./gradlew assembleDebug --no-daemon -q); cp android/app/build/outputs/apk/debug/app-debug.apk old.apk
+          V 2.33.8; Z b8
+          V 2.33.10; Z b10
+          V 2.33.9; sed -i 's/c.notifyAppReady()/c.brokenOnPurpose()/' www/*.html; Z b9
+          rm -rf www; mv www.orig www; V 2.33.11
+          npx cap copy android
+          sed -i 's/versionCode 100$/versionCode 101/; s/versionName "2.33.0"/versionName "2.33.11"/' android/app/build.gradle
+          (cd android && ./gradlew assembleDebug --no-daemon -q); cp android/app/build/outputs/apk/debug/app-debug.apk new.apk
+          mkdir js
+          for n in 8:2.33.0 9:2.33.0 10:2.34.0; do
+            t=test-2.33.${n%%:*}; gh release delete $t --yes --cleanup-tag 2>/dev/null || true
+            cp old.apk b${n%%:*}/dalail-al-khayrat.apk
+            gh release create $t b${n%%:*}/web.zip b${n%%:*}/dalail-al-khayrat.apk --prerelease --latest=false --target "$GITHUB_SHA" --title "$t (automatic test)" --notes "minNative: ${n##*:}"
+            echo "{\"v\":\"2.33.${n%%:*}\",\"min\":\"${n##*:}\",\"sum\":\"$(sha256sum b${n%%:*}/web.zip | cut -d' ' -f1)\"}" > js/2.33.${n%%:*}.json
+          done
+          cd js && cat *.json && git init -q -b live-json-test && git add . && git -c user.name=test -c user.email=test@example.com commit -qm test
+          git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" live-json-test
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          script: node test/live.mjs
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: shots, path: shots }
+      - name: Remove the test pre-releases
+        if: always()
+        run: for n in 8 9 10; do gh release delete test-2.33.$n --yes --cleanup-tag || true; done
+      - name: Put the screenshots on a temporary branch
+        if: always()
+        run: |
+          cd shots && git init -q -b live-shots && git add . && git -c user.name=test -c user.email=test@example.com commit -qm shots
+          git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" live-shots
