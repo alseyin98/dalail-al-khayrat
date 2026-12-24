@@ -74,7 +74,7 @@ h2{color:var(--m);font-weight:400;text-align:center;font-size:22px;margin:26px 0
 <div class="grid"><a class="card" href="dua-of-completion.html"><span class="ar">دعاء الختم</span></a>
 </div>
 <footer style="text-align:center;margin:30px 0 8px;font-family:system-ui">
-<a href="about.html" style="color:var(--m);text-decoration:none;font-size:13px">الإصدار v2.19.3 · عن التطبيق</a>
+<a href="about.html" style="color:var(--m);text-decoration:none;font-size:13px">الإصدار v2.20.0 · عن التطبيق</a>
 </footer></main>
 <div class="dk-shade" id="dk-shade"></div><nav class="dk-side" id="dk-side" aria-label="القائمة"><div class="dk-top"><span>دلائل الخيرات</span><button id="dk-x" type="button" aria-label="إغلاق القائمة">✕</button></div><a href="index.html" class="dk-side-home" style="padding:8px 16px" aria-current="page">الصفحة الرئيسية</a><a href="saved.html" class="dk-side-home" style="border-bottom:1px solid #ecdfe2;margin-bottom:4px">★ المحفوظات</a><div class="dk-grp">الأدعية</div><a href="before-starting.html">يقرأ قبل شروع الدلائل</a><a href="dua-of-intention.html">دعاء النية</a><a href="opening-dua.html">دعاء الإفتتاح</a><div class="dk-grp">الأسماء</div><a href="names-of-allah.html">أسماء الله الحسنى</a><a href="names-of-the-prophet.html">أسماء سيدنا ومولانا محمد ﷺ</a><div class="dk-grp">الأحزاب</div><a href="part-1.html">الحزب الأول يوم الاثنين</a><a href="part-2.html">الحزب الثاني يوم الثلاثاء</a><a href="part-3.html">الحزب الثالث يوم الأربعاء</a><a href="part-4.html">الحزب الرابع يوم الخميس</a><a href="part-5.html">الحزب الخامس يوم الجمعة</a><a href="part-6.html">الحزب السادس يوم السبت</a><a href="part-7.html">الحزب السابع يوم الأحد</a><a href="part-8.html">الحزب الثامن يوم الاثنين</a><div class="dk-grp">الختام</div><a href="dua-of-completion.html">دعاء الختم</a><div class="dk-end"><a href="about.html">عن التطبيق</a></div></nav><script id="dk-js">
 (function(){var r=document.documentElement,b=document.getElementById('dk-btn'),s=document.getElementById('dk-side');
@@ -83,4 +83,14 @@ if(o){s.scrollTop=0;document.getElementById('dk-x').focus({preventScroll:true})}
 b.onclick=function(){set(true)};document.getElementById('dk-x').onclick=document.getElementById('dk-shade').onclick=function(){set(false)};
 addEventListener('keydown',function(e){if(e.key==='Escape'&&r.classList.contains('dk-open'))set(false)});
 addEventListener('pageshow',function(){r.classList.remove('dk-open');b.setAttribute('aria-expanded',false)})})();
-</script><script id="dk-route">(function(){function r(){var h=location.hash.slice(1),m=/^p([1-8])-(\d+)$/.exec(h),d=/^(niyya|khatm)-(\d+)$/.exec(h);if(m)location.replace('part-'+m[1]+'.html#i'+m[2]);else if(d)location.replace((d[1]==='niyya'?'dua-of-intention':'dua-of-completion')+'.html#i'+d[2]);}r();addEventListener('hashchange',r)})();</script></body></html>
+</script><script id="dk-route">(function(){function r(){var h=location.hash.slice(1),m=/^p([1-8])-(\d+)$/.exec(h),d=/^(niyya|khatm)-(\d+)$/.exec(h);if(m)location.replace('part-'+m[1]+'.html#i'+m[2]);else if(d)location.replace((d[1]==='niyya'?'dua-of-intention':'dua-of-completion')+'.html#i'+d[2]);}r();addEventListener('hashchange',r)})();</script><style>#upd{position:fixed;left:12px;right:12px;bottom:calc(14px + var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px)));max-width:520px;margin:0 auto;background:#fff;color:#2a2024;border:1px solid #c8a63e;border-radius:14px;box-shadow:0 8px 28px rgba(0,0,0,.22);padding:12px 14px;display:flex;align-items:center;gap:10px;z-index:30;font:15px/1.5 system-ui,sans-serif}#upd[hidden]{display:none}#upd span{flex:1}#upd a,#upd button{min-height:44px;display:inline-flex;align-items:center;border-radius:10px;padding:0 16px;font:inherit;text-decoration:none;border:0}#upd a{background:#7a001f;color:#fff}#upd button{background:transparent;color:#75606a;padding:0 8px}</style>
+<div id="upd" role="status" hidden><span></span><a href="https://github.com/alseyin98/dalail-al-khayrat/releases/latest/download/dalail-al-khayrat.apk" target="_blank" rel="noopener">تحديث</a><button type="button">لاحقًا</button></div>
+<script>(function(){var V='2.20.0',K='dk_upd_skip',b=document.getElementById('upd');
+function newer(a,c){a=a.split('.');c=c.split('.');for(var i=0;i<3;i++){var d=(+a[i]||0)-(+c[i]||0);if(d)return d>0}return false}
+function get(){try{return localStorage.getItem(K)}catch(e){return null}}
+fetch('https://api.github.com/repos/alseyin98/dalail-al-khayrat/releases/latest',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){
+if(!j||!/^v\d+\.\d+\.\d+$/.test(j.tag_name))return;var n=j.tag_name.slice(1);
+if(!j.assets||!j.assets.some(function(a){return a.name==='dalail-al-khayrat.apk'}))return;
+if(!newer(n,V)||get()===n)return;
+b.querySelector('span').textContent='تتوفر نسخة جديدة: '+n;b.hidden=false;
+b.querySelector('button').onclick=function(){b.hidden=true;try{localStorage.setItem(K,n)}catch(e){}}}).catch(function(){})})();</script></body></html>
