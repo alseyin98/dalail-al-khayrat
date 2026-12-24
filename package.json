@@ -1,6 +1,6 @@
 {
   "name": "dalail-al-khayrat",
-  "version": "2.31.0",
+  "version": "2.32.0",
   "private": true,
   "description": "Dala'il al-Khayrat reader, packaged for Android with Capacitor",
   "scripts": {
