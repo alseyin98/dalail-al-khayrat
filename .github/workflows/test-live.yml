@@ -72,6 +72,7 @@ jobs:
           profile: pixel_6
           script: node test/live.mjs
       - name: Again on an older Android
+        if: ${{ !cancelled() }}
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 30

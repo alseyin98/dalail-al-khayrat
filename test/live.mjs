@@ -1,8 +1,12 @@
 import {execSync} from 'node:child_process';import fs from 'node:fs';
 const sh=c=>execSync(c,{encoding:'utf8',maxBuffer:1e8}).trim(),zz=ms=>new Promise(r=>setTimeout(r,ms)),ID='com.ali.dalailalkhayrat';
 fs.mkdirSync('shots',{recursive:true});
+let gms=0;
 async function ev(x){
-  const pid=sh(`adb shell pidof ${ID} || true`);if(!pid)throw Error('not running');
+  let pid=sh(`adb shell pidof ${ID} || true`);
+  // A fresh emulator updates Google services and takes open apps down with them. Only that cause is forgiven.
+  if(!pid){const n=+sh(`adb logcat -d | grep -c 'Killing.*${ID}.*in dying proc com.google.android.gms' || true`);if(n>gms){gms=n;console.log('NOTE Google services restarted and closed the app, opening it again');start();await zz(6000);pid=sh(`adb shell pidof ${ID} || true`)}}
+  if(!pid)throw Error('not running');
   sh(`adb forward tcp:9333 localabstract:webview_devtools_remote_${pid}`);
   const l=await (await fetch('http://127.0.0.1:9333/json')).json(),t=l.find(p=>p.type==='page');
   const ws=new WebSocket(t.webSocketDebuggerUrl);await new Promise((r,j)=>{ws.onopen=r;ws.onerror=j});
@@ -14,7 +18,7 @@ const V='window.dkU&&dkU.V',vis="!document.getElementById('upd').hidden",txt="do
 const ok=m=>console.log('PASS',m);const go=p=>ev(`location.href='${p}';1`).catch(()=>{});
 const next=t=>ev(`localStorage.tt='${t}';localStorage.dk_upd_at='0';localStorage.dk_upd_never='';sessionStorage.removeItem('dk_later');location.href='index.html';1`).catch(()=>{});
 try{
-sh('adb logcat -c');sh('adb install -r old.apk');start();
+sh('adb logcat -c');sh('adb install -r old.apk');await zz(60000);start();
 await until(V,'2.33.0');await until(vis,true);await ev("localStorage.marker='kept';1");
 if(!/بلا تثبيت/.test(await ev(txt)))throw Error('not offered as quick: '+await ev(txt));await zz(1500);shot('1-notice');ok('quick update offered');
 // damaged download is refused
