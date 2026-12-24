@@ -12,6 +12,7 @@
 - New version: replace the files in `www/`, change `"version"` in `package.json`, push.
 - Quick updates: each release also has `web.zip` (the `www/` folder). The app downloads it when the reader taps the update button, checks its SHA-256 from the GitHub API, and switches to it without a reinstall ([@capgo/capacitor-updater](https://github.com/Cap-go/capacitor-updater), no outside server). If the new pages do not start, the app returns to the previous ones.
 - `minNative` in `package.json` is the oldest installed APK that can take the quick update. Raise it to the new version whenever something outside `www/` changes (plugins, Capacitor, icon, permissions, `capacitor.config.json`); older apps then get the APK instead.
+- `native/release/AndroidManifest.xml` removes permissions that the update plugin brings along and the app does not use.
 - Fixed signing key: repository secret `SIGNING_KEYSTORE` (base64 of a keystore, alias `androiddebugkey`, password `android`). Without it, each build has a new key and the old app must be uninstalled first. Never commit the key.
 
 ## Credits
