@@ -13,5 +13,5 @@
 - Fixed signing key: repository secret `SIGNING_KEYSTORE` (base64 of a keystore, alias `androiddebugkey`, password `android`). Without it, each build has a new key and the old app must be uninstalled first. Never commit the key.
 
 ## Credits
-- Arabic text: [dalailalkhayrat.com](https://www.dalailalkhayrat.com), with passages added by the app's author.
+- Text: *Dala'il al-Khayrat* by Imam Muhammad ibn Sulayman al-Jazuli (d. 870 AH). Parts 1 to 8 were compared with other editions, including the [OpenITI](https://github.com/OpenITI/0875AH) copy and al-Sharnubi's commentary. Some passages were added by the app's author.
 - Font: Amiri, SIL Open Font License 1.1 (`www/fonts/OFL-Amiri.txt`). The colour font inside `names-of-allah.html` and `names-of-the-prophet.html` is a modified subset of Amiri under the same licence.

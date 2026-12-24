@@ -89,7 +89,7 @@ addEventListener('touchend',end,{passive:true});addEventListener('touchcancel',e
 /* Setting off: the bar hides while reading down and returns on scrolling up */
 addEventListener('scroll',function(){var n=Math.max(0,scrollY);if(!r.classList.contains('bar-free')){r.classList.remove('bb-hide');y=a=n;return}
 if((n>y)!==(y>a))a=y;y=n;var end=innerHeight+n>=r.scrollHeight-40;if(n<60||end||a-n>24)r.classList.remove('bb-hide');else if(n-a>24)r.classList.add('bb-hide')},{passive:true});
-var h=document.querySelector('.dk-bb .c3[aria-current]');if(h)h.onclick=function(e){e.preventDefault();scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}})()</script><script>window.dkU=(function(){var V='2.30.0',L='dk_upd_latest',A='dk_upd_at';
+var h=document.querySelector('.dk-bb .c3[aria-current]');if(h)h.onclick=function(e){e.preventDefault();scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}})()</script><script>window.dkU=(function(){var V='2.31.0',L='dk_upd_latest',A='dk_upd_at';
 function newer(a,c){a=a.split('.');c=c.split('.');for(var i=0;i<3;i++){var d=(+a[i]||0)-(+c[i]||0);if(d)return d>0}return false}
 function g(k){try{return localStorage.getItem(k)}catch(e){return null}}function p(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 return{V:V,get:g,put:p,known:function(){var n=g(L);return n&&/^\d+\.\d+\.\d+$/.test(n)&&newer(n,V)?n:null},
