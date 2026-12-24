@@ -76,6 +76,9 @@ jobs:
               buildTypes {
                   release {
                       signingConfig signingConfigs.fixed
+                      // shrinking removes a class the update plugin needs, and the app stops at launch
+                      minifyEnabled false
+                      shrinkResources false
                   }
               }
           }

@@ -35,7 +35,7 @@ jobs:
           sed -i 's/"allowMixedContent": *false/"allowMixedContent": false, "webContentsDebuggingEnabled": true/' capacitor.config.json android/app/src/main/assets/capacitor.config.json
           grep -h webContentsDebugging capacitor.config.json android/app/src/main/assets/capacitor.config.json
           keytool -genkeypair -keystore "$RUNNER_TEMP/t.keystore" -storepass android -keypass android -alias t -keyalg RSA -validity 100 -dname CN=test
-          printf "\nandroid {\n signingConfigs { fixed { storeFile file('$RUNNER_TEMP/t.keystore'); storePassword 'android'; keyAlias 't'; keyPassword 'android' } }\n buildTypes { release { signingConfig signingConfigs.fixed } }\n}\n" >> android/app/build.gradle
+          printf "\nandroid {\n signingConfigs { fixed { storeFile file('$RUNNER_TEMP/t.keystore'); storePassword 'android'; keyAlias 't'; keyPassword 'android' } }\n buildTypes { release { signingConfig signingConfigs.fixed; minifyEnabled false; shrinkResources false } }\n}\n" >> android/app/build.gradle
           cat android/app/build.gradle | sed -n '/buildTypes/,/^}/p'
           sed -i 's/versionCode 1$/versionCode 100/; s/versionName "1.0"/versionName "2.33.0"/' android/app/build.gradle
           (cd android && ./gradlew assembleRelease --no-daemon -q); cp android/app/build/outputs/apk/release/app-release.apk old.apk
