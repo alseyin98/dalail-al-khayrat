@@ -1,5 +1,5 @@
 import subprocess,time,re,sys
-PK='com.ali.dalailalkhayrat';fails=[]
+PK='com.ali.dalailalkhayrat';fails=[];R=[]
 def sh(*a):return subprocess.run(['adb','shell',*a],capture_output=True,text=True).stdout
 def dump():
     for _ in range(6):
@@ -8,7 +8,7 @@ def dump():
         time.sleep(1)
     return ''
 def note(ok,n,d=''):
-    print(('::notice::' if ok else '::error::')+('PASS ' if ok else 'FAIL ')+n+(' | '+d if d else ''),flush=True)
+    R.append(('PASS ' if ok else 'FAIL ')+n+('' if ok else ' | '+d))
     if not ok:fails.append(n)
 def front():return PK in sh('dumpsys','activity','activities').split('ResumedActivity')[-1][:300] if 'ResumedActivity' in sh('dumpsys','activity','activities') else False
 def nodes(x):return [(t or d,tuple(map(int,b))) for t,d,b in ((re.search(r' text="([^"]*)"',n)[1],re.search(r'content-desc="([^"]*)"',n)[1],re.search(r'bounds="\[(-?\d+),(-?\d+)\]\[(-?\d+),(-?\d+)\]"',n).groups()) for n in re.findall(r'<node[^>]*>',x))]
@@ -22,7 +22,7 @@ def page():
     j=' '.join(T);return 'home' if "al-Khayrat" in j and 'الأدعية' in j and 'السابق' not in j else 'other:'+j[:120]
 def launch():sh('am','start','-n',PK+'/.MainActivity');time.sleep(8)
 def shot(n):subprocess.run(f'adb exec-out screencap -p > {n}.png',shell=True)
-launch()
+launch();print('::notice::'+sh('wm','size').strip())
 for _ in range(10):
     if page()=='home':break
     time.sleep(3)
@@ -41,4 +41,4 @@ for t,b in nodes(dump()):
     if t.strip()=='لا تُظهر مرة أخرى':sh('input','tap',str((b[0]+b[2])//2),str((b[1]+b[3])//2));break
 time.sleep(2);leave();launch();time.sleep(4);note(front() and not has('تتوفر نسخة جديدة'),'never: stays hidden when reopened')
 tap('القائمة');sh('input','swipe','800','1800','800','300','200');sh('input','swipe','800','1800','800','300','200');time.sleep(2);tap('عن التطبيق');time.sleep(3);note(has('تنزيل التحديث'),'about page keeps the update');tap('تنزيل التحديث');time.sleep(4);note(not front(),'download opens outside the app',sh('dumpsys','activity','activities').split('ResumedActivity')[-1][:120])
-sys.exit(bool(fails))
+print(('::error::' if fails else '::notice::')+'%0A'.join(R));sys.exit(bool(fails))
