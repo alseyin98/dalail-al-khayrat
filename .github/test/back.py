@@ -26,6 +26,7 @@ def page():
     j=' '.join(T);return 'home' if "al-Khayrat" in j and 'الأدعية' in j and 'السابق' not in j else 'other:'+j[:120]
 def launch():sh('am','start','-n',PK+'/.MainActivity');time.sleep(8)
 def shot(n):subprocess.run(f'adb exec-out screencap -p > {n}.png',shell=True)
+time.sleep(110)
 launch();print('::notice::'+sh('wm','size').strip())
 for _ in range(10):
     if page()=='home':break
