@@ -3,7 +3,7 @@
 تطبيق لقراءة دلائل الخيرات، يعمل بلا إنترنت.
 
 ## التنزيل على الجوال
-1. افتح صفحة **Releases** في هذا المستودع من الجوال، ونزّل ملف `dalail-al-khayrat-vX.Y.Z.apk`.
+1. نزّل آخر نسخة: **[dalail-al-khayrat.apk](https://github.com/alseyin98/dalail-al-khayrat/releases/latest/download/dalail-al-khayrat.apk)**
 2. افتح الملف، واسمح بالتثبيت من هذا المصدر إذا طلب الجوال ذلك.
 
 ## For development
@@ -14,4 +14,4 @@
 
 ## Credits
 - Arabic text: [dalailalkhayrat.com](https://www.dalailalkhayrat.com), with passages added by the app's author.
-- Font: Amiri, SIL Open Font License 1.1 (`www/fonts/OFL-Amiri.txt`). The colour font inside `names-of-allah.html` is a modified subset of Amiri under the same licence.
+- Font: Amiri, SIL Open Font License 1.1 (`www/fonts/OFL-Amiri.txt`). The colour font inside `names-of-allah.html` and `names-of-the-prophet.html` is a modified subset of Amiri under the same licence.

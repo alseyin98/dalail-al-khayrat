@@ -89,7 +89,10 @@ jobs:
           "$APKSIGNER" verify --print-certs android/app/build/outputs/apk/debug/app-debug.apk | grep SHA-256
 
       - name: Name the APK
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk "dalail-al-khayrat-v${VERSION}.apk"
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk "dalail-al-khayrat-v${VERSION}.apk"
+          # Same name in every release, so the download link never changes
+          cp "dalail-al-khayrat-v${VERSION}.apk" dalail-al-khayrat.apk
 
       - name: Keep the APK as a build file
         uses: actions/upload-artifact@v4
@@ -103,7 +106,7 @@ jobs:
         run: |
           TAG="v${VERSION}"
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" "dalail-al-khayrat-v${VERSION}.apk" --clobber
+            gh release upload "$TAG" "dalail-al-khayrat-v${VERSION}.apk" dalail-al-khayrat.apk --clobber
           else
-            gh release create "$TAG" "dalail-al-khayrat-v${VERSION}.apk" --title "Dalail al-Khayrat $TAG" --notes "Android build of Dalail al-Khayrat $TAG. Install the .apk on your phone (allow installing from unknown sources)."
+            gh release create "$TAG" "dalail-al-khayrat-v${VERSION}.apk" dalail-al-khayrat.apk --title "Dalail al-Khayrat $TAG" --notes "Android build of Dalail al-Khayrat $TAG. Install the .apk on your phone (allow installing from unknown sources)."
           fi
