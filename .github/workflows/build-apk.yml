@@ -3,6 +3,8 @@ name: Build Android APK
 on:
   push:
     branches: [main]
+    # The download page does not need a new APK
+    paths-ignore: ['docs/**', 'README.md', '.github/**']
   workflow_dispatch:
 
 permissions:
