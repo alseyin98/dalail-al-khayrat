@@ -1,0 +1,23 @@
+Performing Streamed Install
+Success
+Starting: Intent { cmp=com.ali.dalailalkhayrat/.MainActivity }
+FOUND الإصدار v2.36.0 · عن التطبيق [0, 0, 0, 0]
+0 0
+FOUND تتوفر نسخة جديدة: 2.37.0 [73, 1613, 1008, 1687]
+540 1650
+FOUND تحديث سريع داخل التطبيق، بلا تثبيت. [73, 1689, 1008, 1747]
+540 1718
+tap update at 787 1956
+v2.37.0
+v2.37.0
+Starting: Intent { cmp=com.ali.dalailalkhayrat/.MainActivity }
+after restart
+FOUND القائمة [719, 2191, 1080, 2339]
+FOUND الوضع الليلي [267, 881, 1080, 1036]
+FOUND الصفحة الرئيسية [267, 261, 1080, 414]
+FOUND ورد اليوم · الجمعة الحزب الخامس [44, 626, 1036, 800]
+screen
+  mHoldScreenWindow=Window{cb7c80c u0 com.ali.dalailalkhayrat/com.ali.dalailalkhayrat.MainActivity}
+  mWakefulness=Awake
+home
+  mHoldScreenWindow=null
