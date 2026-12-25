@@ -1,7 +1,28 @@
 exec > out.txt 2>&1
-adb install -r a.apk; sleep 40; adb shell settings put system screen_off_timeout 20000
-adb logcat -c; adb shell am start -n com.ali.dalailalkhayrat/.MainActivity; sleep 12
-st(){ echo "== $1"; adb shell dumpsys window | grep -iE 'KEEP_SCREEN_ON|mHoldScreenWindow' | head -5; adb shell dumpsys power | grep -E 'mWakefulness=|SCREEN_BRIGHT|WindowManager' | head; }
-st base
-for s in 1 2 3 4; do adb shell input tap 500 900; sleep 5; st "step $s after 5s"; sleep 28; st "step $s after 33s"; adb shell input keyevent KEYCODE_WAKEUP; adb shell wm dismiss-keyguard; sleep 2; done
-adb logcat -d | grep -E 'WK |Exception' | head -40
+A=com.ali.dalailalkhayrat
+adb install -r a.apk; sleep 45; adb shell settings put system screen_off_timeout 20000
+dump(){ adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1; adb pull -q /sdcard/u.xml u.xml >/dev/null 2>&1; }
+has(){ dump; python3 - "$1" <<'P'
+import re,sys
+s=open('u.xml',encoding='utf8').read()
+r=[(re.search(r'(?:text|content-desc)="([^"]*%s[^"]*)"'%re.escape(sys.argv[1]),n),re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',n)) for n in re.findall(r'<node[^>]*>',s)]
+r=[(a.group(1),[int(x) for x in b.groups()]) for a,b in r if a and b]
+if not r: print('NO',sys.argv[1],file=sys.stderr);sys.exit(1)
+t,b=r[0];print((b[0]+b[2])//2,(b[1]+b[3])//2);print('FOUND',t,b,file=sys.stderr)
+P
+}
+tapit(){ p=$(has "$1") && adb shell input tap $p; }
+shot(){ adb exec-out screencap -p > $1.png; }
+adb shell am start -n $A/.MainActivity; sleep 15; shot 1; has 'الإصدار v'; has 'تتوفر نسخة'; has 'بلا تثبيت'
+p=$(python3 - <<'P'
+import re
+s=open('u.xml',encoding='utf8').read()
+for n in re.findall(r'<node[^>]*>',s):
+    if re.search(r'(text|content-desc)="تحديث"',n):
+        b=[int(x) for x in re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',n).groups()];print((b[0]+b[2])//2,(b[1]+b[3])//2);break
+P
+)
+echo "tap update at $p"; adb shell input tap $p; sleep 25; shot 2; dump; grep -o 'v2\.3[0-9]\.[0-9]' u.xml | head -2
+adb shell am force-stop $A; adb shell am start -n $A/.MainActivity; sleep 8; dump; echo after restart; grep -o 'text="[^"]*ورد اليوم[^"]*"' u.xml | head; tapit 'القائمة'; sleep 2; tapit 'الوضع الليلي'; sleep 1; shot 3; tapit 'الصفحة الرئيسية'; sleep 3; shot 4
+tapit 'ورد اليوم'; sleep 5; shot 5; echo screen; adb shell dumpsys window | grep mHoldScreenWindow; sleep 30; adb shell dumpsys power | grep mWakefulness=
+adb shell input keyevent BACK; sleep 3; echo home; adb shell dumpsys window | grep mHoldScreenWindow
