@@ -271,7 +271,46 @@ navigator.wakeLock.request('screen').then(function(l){busy=false;if(!tm)return l
 var last=0;function touch(){var n=Date.now();if(L&&n-last<5000)return;last=n;on()}
 ['pointerdown','touchmove','wheel','keydown'].forEach(function(e){addEventListener(e,touch,{passive:true})});
 document.addEventListener('visibilitychange',function(){document.hidden?off():on()});addEventListener('pageshow',on);addEventListener('pagehide',off)})();
-</script><script id="tr-js">(function(){var r=document.documentElement,K='dk_set',b=document.querySelector('.tr-sw'),c=document.getElementById('set-tr');
+</script><style id="kh-css">.kh{direction:rtl;text-align:center;font-family:Amiri,'Traditional Arabic',serif;color:#7a001f}.kh p{margin:0;font-size:19px;line-height:1.6;color:#2a2024}.kh small{display:block;font:14px/1.6 system-ui,sans-serif;color:#75606a}.kh a,.kh button{font:400 20px/1.4 Amiri,'Traditional Arabic',serif;min-height:48px;padding:6px 18px;border-radius:12px;border:1px solid #7a001f;box-sizing:border-box;cursor:pointer;text-decoration:none}
+.kh .kb{display:flex;align-items:center;justify-content:center;width:100%;background:#7a001f;color:#fff}.kh .kl{min-height:44px;padding:4px 14px;border-color:transparent;background:none;color:#7a001f;font:500 14px/1.4 system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px}.kh a:focus-visible,.kh button:focus-visible{outline:2px solid #7a001f;outline-offset:2px}
+.kh-p{margin:44px 0 0}.kh-p .kd{border:1px solid #e9dcb8;background:#fdf7e6;border-radius:12px;padding:12px 14px 4px}.kh-p .kd b{display:block;font-weight:400;font-size:22px;line-height:1.5}.kh-p .kd .kb{margin-top:10px}.kh-p+.dk-foot{margin-top:24px}
+.kh-h{background:#fff;border:1px solid #ecdfe2;border-radius:12px;padding:10px 16px 12px;margin:0 0 10px}.kh-h .kt{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:20px;line-height:1.5}.kh-h .kt span{font:600 15px/1.5 system-ui,sans-serif}.kh-h .ks{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin:6px 0 8px}.kh-h .ks i{height:8px;border-radius:4px;background:#e6d5da}.kh-h .ks i.on{background:#7a001f}.kh-h small{text-align:right}.kh-h .kb{margin-top:10px}.kh-h .kr{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:-8px}.kh-h .kr .kl{padding-inline:0}.kh-h .ky{display:flex;gap:18px}
+.card .kv{font:600 13px/1.5 system-ui,sans-serif;color:#7a5c10}.card:hover .kv,#wd .kv{color:inherit}
+.nt .kh,.nt .kh .kl{color:#f09aa8}.nt .kh p{color:#eadfd9}.nt .kh .kb{background:#8d2039;border-color:#8d2039;color:#fff}.nt .kh-p .kd{background:#2f2716;border-color:#8a7434}.nt .kh-h{background:#231a1c;border-color:#3f2f33}.nt .kh-h .ks i{background:#4a383d}.nt .kh-h .ks i.on{background:#f09aa8}.nt .card .kv{color:#dcc074}.nt .kh a:focus-visible,.nt .kh button:focus-visible{outline-color:#f09aa8}@media print{.kh{display:none}}</style><script id="kh-js">/* The week's reading (khatma): which of the eight parts are done.
+dk_khatma = {d: parts done in this khatma, x: parts already read again, for the next one, n: khatmas finished}; dates are the phone's own day */
+(function(){var K='dk_khatma',N=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن'],slug=(location.pathname.split('/').pop()||'index').replace('.html','')||'index',m=/^part-([1-8])$/.exec(slug),p=m&&+m[1],w=document.getElementById('wd'),foot=document.querySelector('.dk-foot'),box=document.createElement('section'),undo=null,ask=false,fin=false;
+if(!p&&!w&&slug!=='dua-of-completion')return;
+function map(o){var r={};for(var i=1;i<9;i++)if(o&&/^\d{4}-\d\d-\d\d$/.test(o[i]))r[i]=o[i];return r}
+function get(){var s=null;try{s=JSON.parse(localStorage.getItem(K)||'null')}catch(e){}s=s||{};return{d:map(s.d),x:map(s.x),n:s.n>0?Math.floor(s.n):0}}
+function put(s){try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}}
+function today(){var t=new Date();return t.getFullYear()+'-'+('0'+(t.getMonth()+1)).slice(-2)+'-'+('0'+t.getDate()).slice(-2)}
+function day(v){v=v.split('-');return new Date(+v[0],v[1]-1,+v[2])}
+/* A part comes back every seven days, so an older mark belongs to last week */
+function fresh(v){return!!v&&Math.round((day(today())-day(v))/864e5)<6}
+function count(s){return Object.keys(s.d).length}
+function done(s,i){return fresh(s.x[i])||fresh(s.d[i])}
+function roll(s){s.n++;s.d=s.x;s.x={}}
+function mark(i){var s=get();undo=JSON.stringify(s);if(count(s)===8)roll(s);(s.d[i]?s.x:s.d)[i]=today();put(s);show()}
+function back(){if(undo)put(JSON.parse(undo));else if(p){var s=get();delete(fresh(s.x[p])?s.x:s.d)[p];put(s)}undo=null;fin=false;show()}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
+function btn(c,x,f){var b=el('button',c,x);b.type='button';b.onclick=f;return b}
+function link(x,h){var a=el('a','kb',x);a.href=h;return a}
+function left(s){var r=[];for(var i=1;i<9;i++)if(!s.d[i])r.push(i);var c=r.length;return c===1?'بقي الحزب '+N[r[0]-1]+' لإتمام الختمة':c===2?'بقي الحزبان '+N[r[0]-1]+' و'+N[r[1]-1]:'بقيت '+c+' أحزاب لإتمام الختمة'}
+function part(s){if(!done(s,p))return box.append(btn('kb','أتممت الحزب '+N[p-1],function(){mark(p);box.querySelector('.kl').focus({preventScroll:true})}));
+var d=el('div','kd'),all=count(s)===8;d.append(el('b','','✓ أتممت الحزب '+N[p-1]),el('small','',all?'اكتملت الأحزاب الثمانية. تقبّل الله منك.':left(s)));if(all)d.append(link('اقرأ دعاء الختم','dua-of-completion.html'));d.append(btn('kl','تراجع',back));box.append(d)}
+function end(s){var d=el('div','kd');if(fin){d.append(el('b','','✓ أتممت الختمة'),el('small','','تقبّل الله منك. بدأت ختمة جديدة.'),link('الصفحة الرئيسية','index.html'),btn('kl','تراجع',back));return box.append(d)}
+if(count(s)===8)box.append(btn('kb','أتممت الختمة',function(){var s=get();undo=JSON.stringify(s);roll(s);put(s);fin=true;show();box.querySelector('.kb').focus({preventScroll:true})}))}
+function home(s){var c=count(s),t=el('div','kt'),g=el('div','ks'),r=el('div','kr'),i;t.append(el('b','','ختمة الأسبوع'),el('span','',c+' من 8'));t.firstChild.style.fontWeight=400;g.setAttribute('aria-hidden','true');for(i=1;i<9;i++)g.append(el('i',s.d[i]?'on':''));box.append(t,g);
+if(ask){box.append(el('small','','هل تبدأ من جديد؟ تُمحى علامات هذه الختمة.'));var y=el('div','ky');y.append(btn('kl','نعم، ابدأ من جديد',function(){var s=get();s.d={};s.x={};put(s);ask=false;show()}),btn('kl','إلغاء',function(){ask=false;show()}));r.append(y);box.append(r)}
+else if(c===8)box.append(el('small','','اكتملت الأحزاب الثمانية. تقبّل الله منك.'),link('اقرأ دعاء الختم','dua-of-completion.html'));
+else if(!c)box.append(el('small','','اضغط «أتممت الحزب» في آخر كل حزب ليُحسب هنا.'));
+else{r.append(el('small','',left(s)),btn('kl','ابدأ من جديد',function(){ask=true;show();box.querySelector('.ky .kl:last-child').focus()}));box.append(r)}
+if(s.n)box.append(el('small','','الختمات التي أتممتها: '+s.n));
+document.querySelectorAll('.kv').forEach(function(e){e.remove()});
+for(i=1;i<9;i++){if(s.d[i])document.querySelector('.grid a[href="part-'+i+'.html"]').append(el('span','kv','✓ أتممته'));var a=w.querySelector('a[href="part-'+i+'.html"] small');if(a&&done(s,i))a.append(el('span','kv',' · ✓ أتممته'))}}
+function show(){var s=get();box.textContent='';(p?part:w?home:end)(s);box.hidden=!box.firstChild}
+box.className='kh '+(w?'kh-h':'kh-p');box.setAttribute('aria-label','ختمة الأسبوع');if(w)w.after(box);else if(foot)foot.before(box);else return;
+show();addEventListener('pageshow',function(e){if(e.persisted){undo=null;ask=fin=false;show()}});document.addEventListener('visibilitychange',function(){if(!document.hidden)show()})})();</script><script id="tr-js">(function(){var r=document.documentElement,K='dk_set',b=document.querySelector('.tr-sw'),c=document.getElementById('set-tr');
 function g(){try{return JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){return{}}}
 function sh(){var o=r.classList.contains('tr-on');b.setAttribute('aria-checked',o);if(c)c.checked=o}
 /* Keep the item being read at the same height on the screen */
