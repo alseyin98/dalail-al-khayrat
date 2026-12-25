@@ -326,7 +326,7 @@ if(c)c.onchange=function(){set(c.checked)};sh();addEventListener('pageshow',sh)}
 function g(){try{return JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){return{}}}
 function sh(){var o=r.classList.contains('nt');b.setAttribute('aria-checked',o);if(c)c.checked=o}
 function set(o){var s=g();s.nt=o?1:0;try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}r.classList.toggle('nt',o);sh()}
-b.onclick=function(){set(!r.classList.contains('nt'))};if(c)c.onchange=function(){set(c.checked)};sh();addEventListener('pageshow',sh)})();</script><script>window.dkU=(function(){var V='2.38.0',L='dk_upd_latest',A='dk_upd_at',I='dk_upd_live',T='dk_upd_try',B='dk_upd_prev';
+b.onclick=function(){set(!r.classList.contains('nt'))};if(c)c.onchange=function(){set(c.checked)};sh();addEventListener('pageshow',sh)})();</script><script>window.dkU=(function(){var V='2.38.1',L='dk_upd_latest',A='dk_upd_at',I='dk_upd_live',T='dk_upd_try',B='dk_upd_prev';
 function newer(a,c){a=a.split('.');c=c.split('.');for(var i=0;i<3;i++){var d=(+a[i]||0)-(+c[i]||0);if(d)return d>0}return false}
 function g(k){try{return localStorage.getItem(k)}catch(e){return null}}function p(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 function C(){return window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.CapacitorUpdater}function js(k){try{return JSON.parse(g(k))||null}catch(e){return null}}
