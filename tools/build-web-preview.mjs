@@ -31,7 +31,9 @@ for (const file of readdirSync(src).filter((f) => f.endsWith('.html'))) {
     .replace(/<div id="upd"(?:(?!<\/div>)[\s\S])*<\/div>(?:(?!<\/div>)[\s\S])*<\/div>/, '');
   if (file === 'about.html') {
     swap('update section', /<section id="chk">(?:(?!<\/section>)[\s\S])*<\/section>/, '');
-    swap('update sentence', / عند فتحه مع وجود إنترنت(?:(?!<\/p>)[\s\S])*/, '');
+    // The web copy keeps its data in the browser and gets its font from jsDelivr
+    swap('what is stored', /<p id="ab-data">(?:(?!<\/p>)[\s\S])*<\/p>/, '<p id="ab-data">يحفظ في هذا المتصفح فقط ما يحتاجه: المحفوظات، وموضع القراءة، وختمة الأسبوع، والإعدادات. لا تُحفظ في حسابك في Claude، ولا تنتقل إلى جهاز آخر.</p>');
+    swap('internet use', /<p id="ab-net">(?:(?!<\/p>)[\s\S])*<\/p>/, '<p id="ab-net">تحتاج هذه النسخة إلى الإنترنت: صفحاتها على Claude، وخطها من jsDelivr.</p>');
   }
   if (file === 'index.html') {
     swap('title', /<\/title>/, `</title>\n<meta name="claude:search" content="${ABOUT}">`);

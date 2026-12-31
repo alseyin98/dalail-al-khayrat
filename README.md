@@ -9,7 +9,7 @@
 ## For development
 - `www/` is the whole app. `native/res/` holds the app icon.
 - Every push to `main` builds an APK (see **Actions**) and attaches it to a **Release** named after the version in `package.json`.
-- New version: replace the files in `www/`, change `"version"` in `package.json`, push.
+- New version: change the files in `www/`, run `node tools/set-version.mjs <x.y.z>` (sets the version and the date everywhere), push.
 - Quick updates: each release also has `web.zip` (the `www/` folder). The app downloads it when the reader taps the update button, checks its SHA-256 from the GitHub API, and switches to it without a reinstall ([@capgo/capacitor-updater](https://github.com/Cap-go/capacitor-updater), no outside server). If the new pages do not start, the app returns to the previous ones.
 - `minNative` in `package.json` is the oldest installed APK that can take the quick update. Raise it to the new version whenever something outside `www/` changes (plugins, Capacitor, icon, permissions, `capacitor.config.json`); older apps then get the APK instead.
 - `native/release/AndroidManifest.xml` removes permissions that the update plugin brings along and the app does not use.
